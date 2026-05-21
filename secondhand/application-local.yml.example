@@ -1,0 +1,14 @@
+# 复制为各服务 src/main/resources/application-local.yml（已被 Git 忽略）
+# 或在 IDE 运行配置中设置环境变量 MYSQL_PASSWORD
+
+spring:
+  datasource:
+    username: root
+    password: your_mysql_password_here   # 本地开发示例：与你自己 MySQL 的 root 密码一致
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
+  rabbitmq:
+    username: guest
+    password: guest

@@ -1,0 +1,35 @@
+# IDE
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/*
+!.vscode/extensions.json
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs
+*.log
+logs/
+
+# Java / Maven
+target/
+*.class
+*.jar
+*.war
+
+# Node / Frontend
+node_modules/
+dist/
+dist-ssr/
+
+# Local overrides (do not commit secrets)
+**/application-local.yml
+.env.local
+.env.*.local
+
+# Nacos local bootstrap (may contain secrets)
+**/bootstrap.yml

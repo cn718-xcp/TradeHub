@@ -35,4 +35,4 @@ spring:
 
 # 通义千问配置 (去阿里云百炼申请 API Key)
 dashscope:
-  api-key: sk-497afb73708146dc99ee28e2bd8f248e
+  api-key: ${DASHSCOPE_API_KEY:your_dashscope_api_key_here}

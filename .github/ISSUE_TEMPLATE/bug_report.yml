@@ -1,0 +1,24 @@
+name: Bug Report
+description: 报告一个 bug 或问题
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: 描述
+      description: 清晰描述问题现象
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: 复现步骤
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: 操作系统
+    validations:
+      required: true
