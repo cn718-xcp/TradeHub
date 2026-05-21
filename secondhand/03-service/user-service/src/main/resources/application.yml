@@ -1,0 +1,61 @@
+server:
+  port: 8081 # user-service 端口
+
+spring:
+  application:
+    name: sh-user
+  config:
+    import:
+      - nacos:sh-user.yaml?optional=true
+  profiles:
+    active: dev
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 127.0.0.1:8848
+      config:
+        server-addr: 127.0.0.1:8848
+        file-extension: yaml
+  # 数据源自动配置 (参考四)
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:3306/secondhand_user?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai
+    username: root
+    password: 2626
+    type: com.zaxxer.hikari.HikariDataSource
+    hikari:
+      maximum-pool-size: 20
+  # Redis 配置
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
+      database: 0
+  # RabbitMQ 配置
+  rabbitmq:
+    host: 127.0.0.1
+    port: 5672
+    username: guest
+    password: guest
+
+# MyBatis Plus 配置 (已在 common-mybatis 中依赖，这里只需配置日志)
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto # 自增ID
+      logic-delete-field: deleted # 逻辑删除字段
+
+# Sa-Token（与前端 Authorization: Bearer <token> 一致）
+sa-token:
+  token-name: Authorization
+  token-prefix: Bearer
+  is-read-header: true
+  is-read-cookie: false
+  timeout: 2592000 # 30天
+  is-concurrent: true
+  is-share: true
+  token-style: uuid
+  is-log: false
+  active-timeout: -1

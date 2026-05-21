@@ -1,0 +1,31 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.buka</groupId>
+        <artifactId>secondhand</artifactId>
+        <version>1.0-SNAPSHOT</version>
+    </parent>
+    <artifactId>02-common</artifactId>
+    <packaging>pom</packaging>
+    <name>Archetype - 02-common</name>
+    <url>http://maven.apache.org</url>
+    <modules>
+        <module>common-core</module>
+        <module>common-feign</module>
+        <module>common-mybatis</module>
+        <module>common-pojo</module>
+        <module>common-security</module>
+    </modules>
+    <dependencies>
+        <dependency>
+            <groupId>com.buka</groupId>
+            <artifactId>common-core</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>cn.dev33</groupId>
+            <artifactId>sa-token-spring-boot3-starter</artifactId>
+        </dependency>
+    </dependencies>
+</project>

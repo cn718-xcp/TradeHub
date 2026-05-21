@@ -1,0 +1,96 @@
+server:
+  address: 0.0.0.0
+  port: 8080
+
+spring:
+  application:
+    name: sh-gateway
+  config:
+    import:
+      - nacos:sh-gateway.yaml?optional=true
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 127.0.0.1:8848
+      config:
+        server-addr: 127.0.0.1:8848
+        file-extension: yaml
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOriginPatterns: "*"
+            allowedMethods: "*"
+            allowedHeaders: "*"
+            allowCredentials: true
+            maxAge: 3600
+      routes:
+        - id: user-route
+          uri: lb://sh-user
+          predicates:
+            - Path=/api/user/**
+          filters:
+            - StripPrefix=1
+
+        - id: product-route
+          uri: lb://sh-product
+          predicates:
+            - Path=/api/product/**
+          filters:
+            - StripPrefix=1
+
+        - id: trade-route
+          uri: lb://sh-trade
+          predicates:
+            - Path=/api/trade/**
+          filters:
+            - StripPrefix=1
+
+        - id: interaction-route
+          uri: lb://sh-interaction
+          predicates:
+            - Path=/api/interaction/**
+          filters:
+            - StripPrefix=1
+
+        - id: file-route
+          uri: lb://sh-file
+          predicates:
+            - Path=/api/file/**
+          filters:
+            - StripPrefix=1
+
+        - id: ai-route
+          uri: lb://sh-ai
+          predicates:
+            - Path=/api/ai/**
+          filters:
+            - StripPrefix=1
+
+        - id: admin-route
+          uri: lb://sh-admin
+          predicates:
+            - Path=/api/admin/**
+          filters:
+            - StripPrefix=1
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
+      database: 0
+
+# Sa-Token 配置
+sa-token:
+  token-name: Authorization
+  token-prefix: Bearer
+  is-read-header: true
+  is-read-cookie: false
+  timeout: 2592000
+  is-concurrent: true
+  is-share: true
+  token-style: uuid
+  is-log: false
+  active-timeout: -1

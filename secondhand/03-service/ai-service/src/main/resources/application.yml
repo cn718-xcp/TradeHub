@@ -1,0 +1,38 @@
+server:
+  port: 8087
+
+spring:
+  application:
+    name: sh-ai
+  config:
+    import:
+      - nacos:sh-ai.yaml?optional=true
+  profiles:
+    active: dev
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 127.0.0.1:8848
+      config:
+        server-addr: 127.0.0.1:8848
+        file-extension: yaml
+  # Redis 配置
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
+      database: 0
+  # RabbitMQ 配置
+  rabbitmq:
+    host: 127.0.0.1
+    port: 5672
+    username: guest
+    password: guest
+    listener:
+      simple:
+        acknowledge-mode: manual # 手动ACK确保消息不丢失
+        prefetch: 1
+
+# 通义千问配置 (去阿里云百炼申请 API Key)
+dashscope:
+  api-key: sk-497afb73708146dc99ee28e2bd8f248e

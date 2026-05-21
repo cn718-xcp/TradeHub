@@ -1,0 +1,80 @@
+server:
+  address: 0.0.0.0
+  port: 8083
+
+spring:
+  application:
+    name: sh-trade
+  config:
+    import:
+      - nacos:sh-trade.yaml?optional=true
+  profiles:
+    active: dev
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 127.0.0.1:8848
+      config:
+        server-addr: 127.0.0.1:8848
+        file-extension: yaml
+  # 数据源自动配置 (参考四)
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:3306/secondhand_trade?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai
+    username: root
+    password: 2626
+    type: com.zaxxer.hikari.HikariDataSource
+    hikari:
+      maximum-pool-size: 20
+  # Redis 配置
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
+      database: 0
+  # RabbitMQ 配置
+  rabbitmq:
+    host: 127.0.0.1
+    port: 5672
+    username: guest
+    password: guest
+    listener:
+      simple:
+        acknowledge-mode: manual # 手动ACK
+        retry:
+          enabled: true
+          max-attempts: 3
+          initial-interval: 3000 # 初始间隔3秒
+          multiplier: 2 # 每次重试间隔翻倍
+          max-interval: 10000 # 最大间隔10秒
+
+# MyBatis Plus 配置 (已在 common-mybatis 中依赖，这里只需配置日志)
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto # 自增ID
+      logic-delete-field: deleted # 逻辑删除字段
+
+# Sa-Token（与前端 Authorization: Bearer <token> 一致，多服务共享 Redis 会话）
+sa-token:
+  token-name: Authorization
+  token-prefix: Bearer
+  is-read-header: true
+  is-read-cookie: false
+  timeout: 2592000 # 30天
+  is-concurrent: true
+  is-share: true
+  token-style: uuid
+  is-log: false
+  active-timeout: -1
+
+# alipay
+alipay:
+  app-id: 9021000162691811 # 替换为你的沙箱APP_ID
+  app-private-key: MIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQCl4niynFKJsSv8Oubz8dZXfxi8xmEhQ0/sc186gACVoD/q7yziP79YSdvMGcV3jARpyGoaAYIpmV/vmQI+123Be8oHd692Uo5sodlL/YOa2bBdD32MlH0F94Lb055nRd3qRi5PTudCnBaYNBC9b0theV2d+x2L+9igHNkyytk5YVtosHzgpJkR8Xc8bHT1z7FVz87wYsrlbcSC2JceAre2oLcMpBhuEdOsKIEojtFu0gMORiPQ035+GuDfcsN9At6TsjqAUbSfH/RFidqmmb5R0c1Xa/WqIvmuqilRu/da2agDE3+tjjeCfjsjjV5sPAMv9VH0AyCRYgZHKO5zWF2TAgMBAAECggEAMJXrWgz1E8Ujp+WsnUh4yfm8yhWkfzSS5SNJgf3ZrflYnzvcPowDRB2l1dq6fnAxHraHdQR6FisI8Uk0YimAyQmzu4ovhw1ZD7I7zcj70c/umuMdl54qHCRJXI9XttG81JAnoizvCRBkgcHGIWXGg08jv1C8b7Kc2RB6ASluhCJpAYzmAE1DnqodenYg/fytGEJWZWiFpcxioJYXA9rly5OSdtwUXn/3icpQYsGz6Y7ITdyM4aKDSu/8hSFNijrAO/Rt9xLjYI4rNoukjMBCdipEdpu8Pi6rFCjooFCTGnfkSmXSNiQpmSpIzGdsbUblSKZybhzX/IOpdhYs45u0kQKBgQDqtIkZI9jb9EKjf1pDRDtrZqSyjEuhfUbh2CRxMONh+6j4qK+EAiHNWXTOt7KRzNzVwcFwrrTp8ViuRrmmmGLVVNe3rQIcYXu6CXIeMQUol+pS5DuxKFIkOvpHuMjJ/wDYjeHUUCqAOrsR1nDAXGsYn32DRWsDQEpHx83vXdnU6wKBgQC073NZQ/KQL2k71oXfHFFtknVf9WjPFfGBfsaqOmWjSneF6qnIrkwMU+5PWPI+0Mz348XkuvsNTwFlCOooHZUv5kZkvoVSmnjEEw6qdnMo9XhSLKkuWxLSIiH0LDLr6hxWfTU8S9+Qo6Qj8aiJPzzKS5muiGhCv5fHHc0zJ1uP+QKBgCB5km60ExF8HqxYtriP/FjD/w3lc6GIoAIn0gMHbK7mD184l/CACwVK12qy6DZcTkIVaRqaUdX82vRiPNXcR/CUqLR1b9FVe7UmEXA0AC65tmZ5xfihR5xTvMWnv8CTVB6ioxipbvgHKFMzhK5ZG0hw6QD83e25O43rC4ePSNC5AoGBAI32Ae7b3Qk76blFS6wOL+VksCsmBaHVebM8oOsW/n/sAXNU9vm5p3lUsPoYs5iNgwRL9gzMmAWNI27+W5o1+8OlTT3mLfztritJOIyOezR7xHfVCriQRGgS18kYlKt899b0TjyM21BE1JhPFwj4UN34CxBhfkxAvvk/bKziCHkhAoGBAIKWdxaFR7RyT0uOBrm9+XPOnzNjev0X+KseWjv/vgIktklgqETQ07czWEHVrj23gIAqSPF5PhFZNAKAsflsUahYcBiALkJBD6n3r0yQnyijwRaNP2+uIdvDvCNn+SbWYQusdGOE7YcnrM7V8b8v+KGPw9nobdMeS3w9cvQAw5Y0
+  alipay-public-key: MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1NhbfjHGZTFgGLI7K+DOBT1afHN3le4iKpJDLNljCXFUElR//M+/5UdYlFsMTRRrKatEPxcbZRhPRxsZGo4tr7eha+4B6wGqaEI6Q2Zrgltov8EnGdDAvRzjQUARlJ5wPWKgJMoXhZdQfc05qoXoSvH7kjtaCsRHxgY4lvJgYx15wCIu7vnDbMWs3ypwONalnLILb0ZBlFtvfhTH4MQ71nrWivGimqmjq/Eu1YLe6/xhmjIzcks9jMeqnknQOtn67F/UJDQHFZ2PDZTk7Sg37b8sGnjhTz01MvmRyDyWf9wOu+AljUWeAq/It0vpPOuLdHeB2Bp2jeq+IkHpe3VLrQIDAQAB
+  gateway-url: https://openapi-sandbox.dl.alipaydev.com/gateway.do # 沙箱网关
+  notify-url: http://1ik21pu648007.vicp.fun/order/pay/alipay/notify #生成的内网穿透公网地址
+  return-url: http://localhost:8080/payment/success # 同步跳转地址(可选)
